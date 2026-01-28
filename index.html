@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Daftar Harga Undangan Website - Clarency Studio</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-color: #791E23;
+            --secondary-color: #FFFFFF; 
+            --light-bg: #F8F4F4; 
+            --note-bg: #FFF5F5;
+            --text-color: #333333; 
+            --old-price-color: #AAAAAA; 
+            --button-color: #A32F34; 
+            --divider-color: #C0C0C0; 
+            --highlight-color: #38761D;
+            --gold-color: #b89e73;
+        }
+
+        body {
+            font-family: 'Raleway', sans-serif; 
+            background-color: var(--light-bg);
+            margin: 0;
+            padding: 20px 15px;
+            color: var(--text-color);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            -webkit-text-size-adjust: 100%;
+            -ms-text-size-adjust: 100%;
+            font-size: 13px;
+            overflow-x: hidden;
+        }
+
+        /* --- KODE ANIMASI --- */
+        .reveal {
+            opacity: 0;
+            transform: scale(0.8);
+            transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .header-section { text-align: center; margin-bottom: 10px; }
+        .main-title {
+            font-family: 'Lora', serif; 
+            color: var(--primary-color);
+            font-size: 25px;
+            margin-bottom: 5px;
+        }
+        .brand-name {
+            font-family: 'Lora', serif; 
+            color: var(--primary-color);
+            font-size: 10px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .divider {
+            width: 60px;
+            height: 3px;
+            background-color: var(--divider-color);
+            margin: 20px 0 40px 0;
+        }
+
+        .packages-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .package-container {
+            position: relative;
+            background: var(--secondary-color);
+            border-radius: 20px;
+            padding: 35px 20px 30px 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            text-align: center;
+            box-sizing: border-box;
+        }
+
+        .package-container.highlighted { border: 2px solid var(--primary-color); }
+        .package-container.exclusive { border: 2px solid var(--gold-color); }
+
+        .highlight-label {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 4px 20px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            color: white;
+            white-space: nowrap;
+        }
+
+        .label-best-seller { background: var(--highlight-color); }
+        .label-terlengkap { background: var(--gold-color); }
+
+        .package-title { color: var(--primary-color); font-size: 23px; margin-bottom: 5px; font-weight: 700; }
+        .package-description { font-size: 11px; opacity: 0.8; margin-bottom: 20px; line-height: 1.4; }
+
+        .feature-list { list-style: none; padding: 0; text-align: left; margin-bottom: 25px; }
+        .feature-item {
+            font-size: 13px;
+            padding: 10px 0;
+            border-bottom: 1px dashed #eee;
+            display: flex;
+            align-items: center;
+        }
+        .check-icon { color: var(--primary-color); margin-right: 10px; font-size: 14px; }
+
+        .old-price { text-decoration: line-through; color: var(--old-price-color); font-size: 14px; }
+        .new-price { font-size: 25px; font-weight: 700; color: var(--primary-color); display: block; margin-bottom: 20px; }
+
+        .order-button {
+            display: block;
+            background: var(--button-color);
+            color: white;
+            text-decoration: none;
+            padding: 12px;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: all 0.3s ease-in-out;
+            box-shadow: 0 3px 8px rgba(163, 47, 52, 0.3);
+        }
+
+        .order-button:hover, .order-button:active {
+            background: #C0392B; 
+            transform: scale(1.05); 
+            box-shadow: 0 5px 13px rgba(163, 47, 52, 0.5);
+        }
+
+        .additional-features-section {
+            width: 100%;
+            max-width: 400px;
+            margin-top: 50px;
+            background: white;
+            padding: 30px 20px;
+            border-radius: 25px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            box-sizing: border-box;
+        }
+
+        .note-container {
+            background-color: var(--note-bg);
+            border-radius: 13px;
+            padding: 20px;
+            margin-bottom: 25px;
+            text-align: left;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        .addon-item {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            padding: 12px 0;
+            border-bottom: 1px dotted #ddd;
+        }
+
+        .price-tag { color: var(--primary-color); font-weight: bold; }
+
+        .our-pricelist-title {
+            font-family: 'Playfair Display', serif; 
+            color: var(--primary-color);
+            font-size: 21px;
+            font-weight: 700;
+            text-align: center;
+            margin-top: 50px;
+            border-bottom: 2px solid var(--divider-color);
+            padding-bottom: 10px;
+            width: 80%;
+        }
+
+        .social-icons-wrapper {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        .social-icon {
+            color: var(--primary-color);
+            font-size: 20px;
+            text-decoration: none;
+            transition: all 0.3s ease-in-out;
+            display: inline-block;
+        }
+
+        .social-icon:hover, .social-icon:active {
+            color: var(--gold-color) !important;
+            transform: scale(1.3) translateY(-2px);
+            filter: drop-shadow(0px 4px 8px rgba(184, 158, 115, 0.4));
+        }
+
+        .footer-brand {
+            font-family: 'Allura', cursive;
+            font-size: 27px;
+            color: var(--primary-color);
+            margin-top: 25px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        @media (min-width: 850px) {
+            .packages-wrapper {
+                flex-direction: row;
+                max-width: 1000px;
+                justify-content: center;
+                align-items: stretch;
+            }
+            .package-container {
+                flex: 1;
+                max-width: 320px;
+            }
+            .additional-features-section {
+                max-width: 900px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header-section">
+        <h1 class="main-title">Pricelist Undangan Website</h1>
+        <span class="brand-name">Clarency Studio ~ International Standards</span>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="packages-wrapper">
+        <div class="package-container reveal">
+            <h2 class="package-title">Paket Standard</h2>
+            <p class="package-description">Cocok untuk kamu yang ingin undangan elegan dengan fitur lengkap tapi tetap hemat.</p>
+            <ul class="feature-list">
+                <li class="feature-item"><i class="fas fa-check-circle check-icon"></i> Unlimited nama tamu</li>
+                <li class="feature-item"><i class="fas fa-check-circle check-icon"></i> Timer acara</li>
+                <li class="feature-item"><i class="fas fa-check-circle check-icon"></i> Navigasi peta lokasi (google  maps)</li>
+                <li class="feature-item"><i class="fas fa-check-circle check-icon"></i> Love story</li>
+                <li class="feature-item"><i class="fas fa-check-circle check-icon"></i> Galeri foto (max 3 foto)</li>
+                <li class="feature-item"><i class="fas fa-check-circle check-icon"></i> Amplop digital (no rekening) max 1</li>
+                <li class="feature-item"><i class="fas fa-check-circle check-icon"></i> Backsound syar'i</li>
+                <li class="feature-item"><i class="fas fa-check-circle check-icon"></i> Revisi max 3 kali</li>
+                <li class="feature-item"><i class="fas fa-check-circle check-icon"></i> Akses selamanya</li>
+            </ul>
+            <span class="old-price">Rp 90.000</span>
+            <span class="new-price">Rp 69.000</span>
+            <a href="https://wa.me/62895403078188" class="order-button"><i class="fab fa-whatsapp"></i> Pesan Sekarang</a>
+        </div>
+
+        <div class="package-container highlighted reveal">
+            <span class="highlight-label label-best-seller">BEST SELLER</span>
+            <h2 class="package-title">Paket Premium</h2>
+            <p class="package-description">Solusi lengkap undangan profesional dengan semua fitur unggulan.</p>
+            <ul class="feature-list">
+                <li class="feature-item"><i class="fas fa-check-circle check-icon"></i> Unlimited nama tamu</li>
+                <li class="feature-item"><i class="fas fa-check-circle check-icon"></i> Timer acara</li>
+                <li class="feature-item"><i class="fas fa-check-circle check-icon"></i> Navigasi peta lokasi (google maps)</li>
+                <li class="feature-item"><i class="fas fa-check-circle check-icon"></i> Love story</li>
+                <li class="feature-item"><i class="fas fa-check-circle check-icon"></i> Galeri foto (max 5 foto)</li>
+                <li class="feature-item"><i class="fas fa-check-circle check-icon"></i> Amplop digital (no rekening) max 2</li>
+                <li class="feature-item"><i class="fas fa-check-circle check-icon"></i> Backsound syar'i</li>
+                <li class="feature-item"><i class="fas fa-check-circle check-icon"></i> Revisi max 6 kali</li>
+                <li class="feature-item"><i class="fas fa-check-circle check-icon"></i> Akses selamanya</li>
+                <li class="feature-item"><i class="fas fa-check-circle check-icon"></i> Animasi objek bergerak</li> 
+            </ul>
+            <span class="old-price">Rp 110.000</span>
+            <span class="new-price">Rp 99.000</span>
+            <a href="https://wa.me/62895403078188" class="order-button"><i class="fab fa-whatsapp"></i> Pesan Sekarang</a>
+        </div>
+
+        <div class="package-container exclusive reveal">
+            <span class="highlight-label label-terlengkap">TERLENGKAP</span>
+            <h2 class="package-title">Paket Exclusive</h2>
+            <p class="package-description">Paket terlengkap untuk pengalaman tanpa batas, fitur terlengkap dan maksimal</p>
+            <ul class="feature-list">
+                <li class="feature-item"><i class="fas fa-check-circle check-icon"></i> Unlimited nama tamu</li>
+                <li class="feature-item"><i class="fas fa-check-circle check-icon"></i> Timer acara</li>
+                <li class="feature-item"><i class="fas fa-check-circle check-icon"></i> Navigasi peta lokasi (google maps)</li>
+                <li class="feature-item"><i class="fas fa-check-circle check-icon"></i> Love story</li>
+                <li class="feature-item"><i class="fas fa-check-circle check-icon"></i> Galeri foto (max 7)</li>
+                <li class="feature-item"><i class="fas fa-check-circle check-icon"></i> Amplop digital (no rekening) max 2</li>
+                <li class="feature-item"><i class="fas fa-check-circle check-icon"></i> Alamat kirim hadiah</li>
+                <li class="feature-item"><i class="fas fa-check-circle check-icon"></i> Link live streaming</li>
+                <li class="feature-item"><i class="fas fa-check-circle check-icon"></i> Backsound syar'i</li>
+                <li class="feature-item"><i class="fas fa-check-circle check-icon"></i> Revisi sepuasnya</li>
+                <li class="feature-item"><i class="fas fa-check-circle check-icon"></i> Akses selamanya</li>
+                <li class="feature-item"><i class="fas fa-check-circle check-icon"></i> Animasi objek bergerak</li>
+                <li class="feature-item"><i class="fas fa-check-circle check-icon"></i> GRATIS 1 undangan gambar</li>
+            </ul>
+            <span class="old-price">Rp 150.000</span>
+            <span class="new-price">Rp 129.000</span>
+            <a href="https://wa.me/62895403078188" class="order-button"><i class="fab fa-whatsapp"></i> Pesan Sekarang</a>
+        </div>
+    </div>
+
+    <div class="additional-features-section reveal">
+        <div class="note-container">
+            <strong>Note :</strong><br>
+            Setiap paket bisa tambah fitur tambahan yang ada di paket lainnya,<br>
+            misal : pemesanan paket standard + link live streaming.<br>
+            *untuk tambah fitur dikenakan fee tambahan, berikut fee-nya :
+        </div>
+
+        <h3 style="text-align:center; color: var(--primary-color); margin-top:10px;">Tambahan Fitur :</h3>
+        <div class="addon-item"><span>Galeri foto</span> <span class="price-tag">5K/foto</span></div>
+        <div class="addon-item"><span>Amplop digital (no rekening)</span> <span class="price-tag">7k/rek</span></div>
+        <div class="addon-item"><span>Alamat kirim hadiah</span> <span class="price-tag">7k</span></div>
+        <div class="addon-item"><span>Link live streaming</span> <span class="price-tag">10k</span></div>
+        <div class="addon-item"><span>Animasi objek bergerak</span> <span class="price-tag">15K</span></div>
+    </div>
+
+    <h2 class="our-pricelist-title reveal">OUR PRICELIST</h2>
+    
+    <div class="social-icons-wrapper reveal">
+        <a href="https://www.instagram.com/clarency_studio.id" target="_blank" class="social-icon"><i class="fab fa-instagram"></i></a>
+        <a href="https://www.tiktok.com/@clarency_studio.id?_r=1&_t=ZS-93O4izdA6AE" target="_blank" class="social-icon"><i class="fab fa-tiktok"></i></a>
+        <a href="https://wa.me/62895403078188" target="_blank" class="social-icon"><i class="fab fa-whatsapp"></i></a>
+        <a href="https://t.me/halalinvite" target="_blank" class="social-icon"><i class="fab fa-telegram-plane"></i></a>
+    </div>
+
+    <div class="footer-brand">
+        Clarency Studio
+    </div>
+
+    <script>
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 100;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+        window.addEventListener("scroll", reveal);
+        window.onload = reveal;
+    </script>
+
+</body>
+</html>
